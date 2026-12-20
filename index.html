@@ -2448,10 +2448,10 @@
   }
 </style>
 
-<div class="ms-badge-wrap">
+<div class="ms-badge-wrap" id="msBadgeWrap">
   <div class="ms-popup" id="msPopup">
     <a href="https://markabsoftware.is-an.app" target="_blank" rel="noopener noreferrer" class="ms-enter-btn">Enter ↗</a>
-    <button type="button" class="ms-close-btn" id="msCloseBtn" title="Close">✕</button>
+    <button type="button" class="ms-close-btn" id="msCloseBtn" title="Hide Badge">✕</button>
   </div>
   <div class="ms-badge" id="msBadge">
     Owned by <strong>MarkabSoftware</strong>
@@ -2460,6 +2460,7 @@
 
 <script>
   (function () {
+    const wrap = document.getElementById("msBadgeWrap");
     const badge = document.getElementById("msBadge");
     const popup = document.getElementById("msPopup");
     const closeBtn = document.getElementById("msCloseBtn");
@@ -2470,7 +2471,7 @@
 
     closeBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      popup.classList.remove("show");
+      wrap.style.display = "none";
     });
   })();
 </script>
